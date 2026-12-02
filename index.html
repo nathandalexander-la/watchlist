@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Watchlist">
+<meta name="theme-color" content="#14110f">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Watchlist</title>
+<style>
+/* VOICE: quiet, native-feeling, a cinema lobby at night
+   IDEA: a marquee board of posters lit by the projector
+   PICTURE: the poster wall itself, each poster wearing its streaming tags
+   COLOUR/TYPE: warm black, projector amber accent, system SF type
+   LAYOUT: sticky search + chip rail on top, 3-up poster grid, bottom sheet details */
+:root{color-scheme:dark;--bg:#14110f;--card:#1f1a17;--line:#342b25;--ink:#f2efe9;--mute:#a59a90;--amb:#ff8a3d;--gold:#ffc145;
+--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:rgba(20,17,15,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ padding:calc(var(--st) + 10px) calc(var(--sr) + 14px) 8px calc(var(--sl) + 14px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px}
+h1{font-size:28px;line-height:1.05;margin:0;flex:1;letter-spacing:-.02em}
+.ib{width:40px;height:40px;border-radius:20px;border:0;background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:20px;height:20px}
+.search{margin-top:10px;display:flex;gap:8px}
+.search input{flex:1;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;outline:none}
+.search input:focus,select:focus,.chip:focus-visible,button:focus-visible{outline:2px solid var(--amb);outline-offset:1px}
+.rail{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;margin:0 -14px;padding-inline:14px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:transparent;font-size:14px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:#14110f;border-color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:4px;display:inline-block}
+.row2{display:flex;gap:6px;padding-top:8px}
+.row2 select{flex:1;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-size:14px;-webkit-appearance:none;appearance:none}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:10px calc(var(--sr) + 14px) 0 calc(var(--sl) + 14px);color:var(--mute);font-size:13px}
+.meta button{border:0;background:none;color:var(--amb);font-size:14px;font-weight:600;cursor:pointer;padding:8px 0}
+main{padding:10px calc(var(--sr) + 12px) calc(var(--sb) + 30px) calc(var(--sl) + 12px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}
+.film{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px}
+.post{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#2b231e,#1a1512);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
+.post img{width:100%;height:100%;object-fit:cover;display:block}
+.post .ph{position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;font-size:13px;color:var(--mute)}
+.tags{position:absolute;left:4px;right:4px;bottom:4px;display:flex;flex-wrap:wrap;gap:3px}
+.tag{font-size:10px;font-weight:700;line-height:1;padding:4px 5px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ft{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fy{font-size:12px;color:var(--mute)}
+.empty{max-width:520px;margin:24px auto;background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.empty h2{margin:0 0 6px;font-size:22px}
+.empty ol{padding-left:20px;margin:10px 0}
+.empty li{margin:8px 0}
+.btn{height:46px;border-radius:12px;border:0;background:var(--amb);color:#1b0f06;font-weight:700;padding:0 18px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:8px}
+.prog b{display:block;height:100%;width:0;background:var(--amb);transition:width .2s}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:88vh;overflow-y:auto;background:#1b1714;border-radius:20px 20px 0 0;
+ padding:10px calc(var(--sr) + 18px) calc(var(--sb) + 22px) calc(var(--sl) + 18px);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+ max-width:640px;margin:0 auto;border:1px solid var(--line);border-bottom:0;overscroll-behavior:contain}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#4a4039;margin:0 auto 12px}
+.dh{display:flex;gap:14px}
+.dh .post{width:110px;flex:none}
+.dh h2{font-size:24px;line-height:1.1;margin:2px 0 6px}
+.sub{color:var(--mute);font-size:14px}
+.sec-h{font-size:13px;color:var(--mute);margin:18px 0 8px;font-weight:600}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+.svc span{font-size:14px;font-weight:700;padding:8px 12px;border-radius:10px}
+.plain span{background:var(--card);color:var(--ink);font-weight:500;border:1px solid var(--line)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.links a{flex:1 1 140px;text-decoration:none}
+.over{font-size:15px;color:#d9d2ca;margin-top:14px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.inp{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.msg{font-size:14px;margin-top:10px;min-height:1em}
+.attr{font-size:12px;color:var(--mute);text-align:center;margin-top:26px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+@media(prefers-reduced-motion:reduce){.sheet,.scrim,.prog b{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Watchlist</h1>
+    <button class="ib" id="pick" aria-label="Pick a random film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+    <button class="ib" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="Search title, director, genre" autocomplete="off" enterkeyhint="search"></div>
+  <div class="rail" id="rail"></div>
+  <div class="row2">
+    <select id="avail" aria-label="Availability">
+      <option value="all">All films</option>
+      <option value="mine" selected>My services</option>
+      <option value="free">Free w/ ads</option>
+      <option value="rent">Rent/buy only</option>
+      <option value="none">Not on mine</option>
+    </select>
+    <select id="genre" aria-label="Genre"><option value="">Any genre</option></select>
+    <select id="sort" aria-label="Sort">
+      <option value="added-d">Newest added</option>
+      <option value="added-a">Oldest added</option>
+      <option value="title">Title A–Z</option>
+      <option value="year-d">Newest release</option>
+      <option value="year-a">Oldest release</option>
+      <option value="len-a">Shortest</option>
+      <option value="len-d">Longest</option>
+      <option value="vote">Highest rated</option>
+    </select>
+  </div>
+  <div class="prog" id="progw" hidden><b id="progb"></b></div>
+</header>
+<div class="meta"><span id="count"></span><button id="refresh" hidden>Refresh availability</button></div>
+<main id="main"></main>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetc"></div></section>
+<input type="file" id="file" accept=".csv,.zip,text/csv,application/zip" hidden>
+
+<script>
+{
+const SERVICES=[
+ {id:'disney',name:'Disney+',bg:'#113ccf',fg:'#fff',re:/^disney\s*(\+|plus)/},
+ {id:'hulu',name:'Hulu',bg:'#1ce783',fg:'#062b16',re:/^hulu/},
+ {id:'prime',name:'Prime Video',bg:'#1a98ff',fg:'#fff',re:/^amazon prime video/},
+ {id:'hbo',name:'HBO Max',bg:'#6b2cf5',fg:'#fff',re:/^(hbo\s*max|max)(\s|$)/},
+ {id:'peacock',name:'Peacock',bg:'#f2f2f2',fg:'#111',re:/^peacock/},
+ {id:'apple',name:'Apple TV',bg:'#000',fg:'#fff',re:/^apple\s*tv(\s*\+|\s*plus)?$/},
+ {id:'kanopy',name:'Kanopy',bg:'#e0402c',fg:'#fff',re:/^kanopy/},
+ {id:'hoopla',name:'Hoopla',bg:'#2c7be5',fg:'#fff',re:/^hoopla/},
+ {id:'paramount',name:'Paramount+',bg:'#0a5cff',fg:'#fff',re:/^paramount\s*(\+|plus)/}
+];
+const SV=Object.fromEntries(SERVICES.map(s=>[s.id,s]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('wl.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('wl.'+k,JSON.stringify(v));return true}catch(e){return false}}};
+
+const BUILTIN=[["The Further Mis-Adventures of Cliff Booth",2026,"the-further-mis-adventures-of-cliff-booth"],["Hokum",2026,"hokum"],["The Passenger",2023,"the-passenger-2023"],["Send Help",2026,"send-help"],["Leviticus",2026,"leviticus-2026"],["Your Mother Your Mother Your Mother",2026,"your-mother-your-mother-your-mother"],["Is God Is",2026,"is-god-is"],["The Invite",2026,"the-invite-2026"],["Primetime",2026,"primetime-2026"],["The Ruins",2008,"the-ruins"],["A Night at the Garden",2017,"a-night-at-the-garden"],["Righting Wrongs",1986,"righting-wrongs"],["Sirāt",2025,"sirat-2025"],["Predestination",2014,"predestination"],["Predator: Badlands",2025,"predator-badlands"],["The Running Man",2025,"the-running-man-2025"],["Earthquake",1974,"earthquake"],["PlayTime",1967,"playtime"],["The Beast",2023,"the-beast-2023-1"],["The Last Showgirl",2024,"the-last-showgirl"],["The Brutalist",2024,"the-brutalist"],["A Different Man",2024,"a-different-man"],["A Real Pain",2024,"a-real-pain"],["The Beekeeper",2024,"the-beekeeper-2024"],["Queer",2024,"queer-2024"],["Venom: Let There Be Carnage",2021,"venom-let-there-be-carnage"],["Venom: The Last Dance",2024,"venom-the-last-dance"],["Abigail",2024,"abigail-2024"],["Immaculate",2024,"immaculate-2024"],["Smile 2",2024,"smile-2-2024"],["Kinds of Kindness",2024,"kinds-of-kindness"],["78/52",2017,"78-52"],["Anora",2024,"anora"],["The Seed of the Sacred Fig",2024,"the-seed-of-the-sacred-fig"],["Disclaimer",2024,"disclaimer-2024"],["Shiva Baby",2020,"shiva-baby-2020"],["Love Lies Bleeding",2024,"love-lies-bleeding-2024"],["Challengers",2024,"challengers"],["Monkey Man",2024,"monkey-man"],["The Boy and the Heron",2023,"the-boy-and-the-heron"],["Golda",2023,"golda-2023"],["Origin",2023,"origin-2023-1"],["Carnival of Souls",1962,"carnival-of-souls"],["The Blackening",2022,"the-blackening"],["Breaker Morant",1980,"breaker-morant"],["Experiment in Terror",1962,"experiment-in-terror"],["Hard Ticket to Hawaii",1987,"hard-ticket-to-hawaii"],["H.O.T.S.",1979,"hots"],["Dead of Night",1974,"dead-of-night-1974"],["Unsane",2018,"unsane"],["Elvira's Haunted Hills",2001,"elviras-haunted-hills"],["Man Facing Southeast",1986,"man-facing-southeast"],["Spider-Man: Across the Spider-Verse",2023,"spider-man-across-the-spider-verse"],["Indiana Jones and the Dial of Destiny",2023,"indiana-jones-and-the-dial-of-destiny"],["Widows",2018,"widows-2018"],["Old Henry",2021,"old-henry"],["Telefon",1977,"telefon"],["Hold That Blonde!",1945,"hold-that-blonde"],["Corsage",2022,"corsage"],["White Noise",2022,"white-noise-2022"],["An Unmarried Woman",1978,"an-unmarried-woman"],["Obsession",1976,"obsession-1976"],["Supervixens",1975,"supervixens"],["Puzzle of a Downfall Child",1970,"puzzle-of-a-downfall-child"],["Matador",1986,"matador"],["The Seven-Ups",1973,"the-seven-ups"],["Point Blank",1967,"point-blank"],["The Hunting Party",1971,"the-hunting-party"],["And Then There Were None",1974,"film:49101"],["Crimes of Passion",1984,"crimes-of-passion"],["Diary of a Mad Housewife",1970,"diary-of-a-mad-housewife"],["The Killers",1964,"the-killers-1964"],["Ball of Fire",1941,"ball-of-fire"],["Tokyo Story",1953,"tokyo-story"],["World on a Wire",1973,"world-on-a-wire-1973"],["They Look Like People",2015,"they-look-like-people"],["Decision to Leave",2022,"decision-to-leave"],["Onibaba",1964,"onibaba"],["Athena",2022,"athena-2022-1"],["Basket Case",1982,"basket-case"],["Horns",2013,"horns"],["Le Cercle Rouge",1970,"le-cercle-rouge"],["Monos",2019,"monos"],["Bullet Train",2022,"bullet-train"],["Bigbug",2022,"bigbug"],["Fantastic Beasts: The Secrets of Dumbledore",2022,"fantastic-beasts-the-secrets-of-dumbledore"],["Doctor Strange in the Multiverse of Madness",2022,"doctor-strange-in-the-multiverse-of-madness"],["Witness for the Prosecution",1957,"witness-for-the-prosecution-1957"],["...And Justice for All",1979,"and-justice-for-all"],["Lux Æterna",2019,"lux-aeterna-2019"],["Batman: Mask of the Phantasm",1993,"batman-mask-of-the-phantasm"],["The Serpent and the Rainbow",1988,"the-serpent-and-the-rainbow"],["All My Friends Hate Me",2021,"all-my-friends-hate-me"],["The Naked Spur",1953,"the-naked-spur"],["Body Parts",1991,"body-parts"],["The Tragedy of Macbeth",2021,"the-tragedy-of-macbeth"],["Miami Connection",1987,"miami-connection"],["The Man Who Knew Too Little",1997,"the-man-who-knew-too-little"],["Shang-Chi and the Legend of the Ten Rings",2021,"shang-chi-and-the-legend-of-the-ten-rings"],["A Quiet Place Part II",2020,"a-quiet-place-part-ii"],["Can't Hardly Wait",1998,"cant-hardly-wait"],["Safe",1995,"safe"],["A Face in the Crowd",1957,"a-face-in-the-crowd"],["Broadcast News",1987,"broadcast-news"],["The Hot Rock",1972,"the-hot-rock"],["Gun Crazy",1950,"gun-crazy"],["Lone Star",1996,"lone-star-1996"],["Borat Subsequent Moviefilm: Delivery of Prodigious Bribe to American Regime for Make Benefit Once Glorious Nation of Kazakhstan",2020,"borat-subsequent-moviefilm-delivery-of-prodigious"],["Coming 2 America",2021,"coming-2-america"],["Black Widow",2021,"black-widow-2021"],["The Trial of the Chicago 7",2020,"the-trial-of-the-chicago-7"],["High and Low",1963,"high-and-low"],["Pennies from Heaven",1981,"pennies-from-heaven"],["Ten Little Indians",1965,"ten-little-indians"],["The Ninth Configuration",1980,"the-ninth-configuration"],["The Quiet Earth",1985,"the-quiet-earth"],["The Return of the Pink Panther",1975,"the-return-of-the-pink-panther"],["The Pink Panther Strikes Again",1976,"the-pink-panther-strikes-again"],["10",1979,"10"],["Lenny",1974,"lenny"],["Freebie and the Bean",1974,"freebie-and-the-bean"],["Time of the Wolf",2003,"time-of-the-wolf-2003"],["Bell, Book and Candle",1958,"bell-book-and-candle"],["Portrait of Jennie",1948,"portrait-of-jennie"],["Eye of the Devil",1966,"eye-of-the-devil"],["Train to Busan",2016,"train-to-busan"],["Over the Edge",1979,"over-the-edge"],["Straight Time",1978,"straight-time"],["Sleuth",1972,"sleuth"],["The Kennel Murder Case",1933,"the-kennel-murder-case"],["Death on the Nile",1978,"death-on-the-nile"],["...And God Created Woman",1956,"and-god-created-woman"],["Insomnia",1997,"insomnia"],["Baby Driver",2017,"baby-driver"],["Matewan",1987,"matewan"],["Shampoo",1975,"shampoo"],["The Lodger: A Story of the London Fog",1927,"the-lodger-a-story-of-the-london-fog"],["Inherent Vice",2014,"inherent-vice"],["Valley of the Dolls",1967,"valley-of-the-dolls"],["Moby Dick",1956,"moby-dick"],["Satyricon",1969,"satyricon-1969"],["The Big Chill",1983,"the-big-chill"],["Isle of Dogs",2018,"isle-of-dogs-2018"],["I Walk the Line",1970,"i-walk-the-line"],["Birdman of Alcatraz",1962,"birdman-of-alcatraz"],["French Connection II",1975,"french-connection-ii"],["Naqoyqatsi",2002,"naqoyqatsi"],["Powaqqatsi",1988,"powaqqatsi"],["Arabian Nights",1974,"arabian-nights-1974"],["Tiny Furniture",2010,"tiny-furniture"],["Godzilla",1954,"godzilla"],["Crazy Mama",1975,"crazy-mama"],["The Bonfire of the Vanities",1990,"the-bonfire-of-the-vanities"],["Head",1968,"head"],["Gomorrah",2008,"gomorrah"],["The Man Who Would Be King",1975,"the-man-who-would-be-king"],["In the Realm of the Senses",1976,"in-the-realm-of-the-senses"],["The Killing of a Chinese Bookie",1976,"the-killing-of-a-chinese-bookie"],["Faces",1968,"faces-1968"],["Throne of Blood",1957,"throne-of-blood"],["Monterey Pop",1968,"monterey-pop"],["General Idi Amin Dada",1974,"general-idi-amin-dada"],["Juliet of the Spirits",1965,"juliet-of-the-spirits"],["The Ruling Class",1972,"the-ruling-class"],["Salesman",1969,"salesman"],["Amarcord",1973,"amarcord"],["Don't Look Back",2009,"dont-look-back-2009"],["Mank",2020,"mank"],["Someone to Watch Over Me",1987,"someone-to-watch-over-me"],["Terms of Endearment",1983,"terms-of-endearment"],["Escape Room: Tournament of Champions",2021,"escape-room-tournament-of-champions"],["Lady Bird",2017,"lady-bird"],["Hour of the Wolf",1968,"hour-of-the-wolf"],["Fanny and Alexander",1982,"fanny-and-alexander"],["Christmas Evil",1980,"christmas-evil"],["Frozen II",2019,"frozen-2"],["Alita: Battle Angel",2019,"alita-battle-angel"],["Kenny & Company",1976,"kenny-company"],["John Dies at the End",2012,"john-dies-at-the-end"],["The Gospel According to André",2017,"the-gospel-according-to-andre"],["Solo: A Star Wars Story",2018,"solo-a-star-wars-story"],["The Girl on the Train",2016,"the-girl-on-the-train-2016"],["Jason Bourne",2016,"jason-bourne"],["Creed",2015,"creed"],["Youth",2015,"youth-2015"],["The Revenant",2015,"the-revenant-2015"],["Shaun the Sheep Movie",2015,"shaun-the-sheep-movie"],["X-Men: Apocalypse",2016,"x-men-apocalypse"],["Spectre",2015,"spectre-2015"],["Furious 7",2015,"furious-7"],["Inside Out",2015,"inside-out-2015"],["Anomalisa",2015,"anomalisa"],["Dead Snow 2: Red vs. Dead",2014,"dead-snow-2-red-vs-dead"],["The Imitation Game",2014,"the-imitation-game"],["Beauty and the Beast",2014,"beauty-and-the-beast-2014"],["Frank",2014,"frank-2014"],["Upstream Color",2013,"upstream-color"],["Muppets Most Wanted",2014,"muppets-most-wanted"],["Sadako 3D",2012,"sadako-3d"],["Pain & Gain",2013,"pain-gain"],["42",2013,"42"],["Inside Llewyn Davis",2013,"inside-llewyn-davis"],["Boyhood",2014,"boyhood"],["Fast & Furious 6",2013,"fast-furious-6"],["Taken 2",2012,"taken-2"],["Wreck-It Ralph",2012,"wreck-it-ralph"],["Magic Mike",2012,"magic-mike"],["Oblivion",2013,"oblivion-2013"],["Pacific Rim",2013,"pacific-rim"],["Trance",2013,"trance"],["Oz the Great and Powerful",2013,"oz-the-great-and-powerful"],["Sin City: A Dame to Kill For",2014,"sin-city-a-dame-to-kill-for"],["Star Trek Into Darkness",2013,"star-trek-into-darkness"],["A Liar's Autobiography: The Untrue Story of Monty Python's Graham Chapman",2012,"a-liars-autobiography-the-untrue-story-of-monty-pythons-graham-chapman"],["Comic-Con Episode IV: A Fan's Hope",2011,"comic-con-episode-iv-a-fans-hope"],["Cloud Atlas",2012,"cloud-atlas"],["End of Watch",2012,"end-of-watch"],["Jack Reacher",2012,"jack-reacher"],["The Grey",2011,"the-grey"],["The Hunger Games",2012,"the-hunger-games"],["We Need to Talk About Kevin",2011,"we-need-to-talk-about-kevin"],["Lincoln",2012,"lincoln"],["How to Train Your Dragon",2010,"how-to-train-your-dragon"],["Harry Potter and the Deathly Hallows: Part 1",2010,"harry-potter-and-the-deathly-hallows-part-1"],["Harry Potter and the Deathly Hallows: Part 2",2011,"harry-potter-and-the-deathly-hallows-part-2"],["Fish Tank",2009,"fish-tank"],["Salt",2010,"salt-2010"],["The Runaways",2010,"the-runaways"],["Wall Street: Money Never Sleeps",2010,"wall-street-money-never-sleeps"],["Restrepo",2010,"restrepo"],["The Illusionist",2010,"the-illusionist-2010"],["Never Let Me Go",2010,"never-let-me-go-2010"],["The Bourne Legacy",2012,"the-bourne-legacy"],["X-Men: First Class",2011,"x-men-first-class"],["Fast Five",2011,"fast-five"],["Senna",2010,"senna"],["Brave",2012,"brave-2012"],["Enthiran",2010,"enthiran"],["Harry Potter and the Half-Blood Prince",2009,"harry-potter-and-the-half-blood-prince"],["The Imaginarium of Doctor Parnassus",2009,"the-imaginarium-of-doctor-parnassus"],["The Class",2008,"the-class-2008"],["The Bank Job",2008,"the-bank-job-2008"],["Reno 911!: Miami",2007,"reno-911-miami"],["Zack and Miri Make a Porno",2008,"zack-and-miri-make-a-porno"],["Public Enemies",2009,"public-enemies-2009"],["Frost/Nixon",2008,"frost-nixon"],["Ponyo",2008,"ponyo"],["Bolt",2008,"bolt"],["Transporter 3",2008,"transporter-3"],["The Easy Way",2008,"the-easy-way"],["Fast & Furious",2009,"fast-furious"],["The Fall",2006,"the-fall"],["Role Models",2008,"role-models"],["Ong Bak 2",2008,"ong-bak-2"],["Where the Wild Things Are",2009,"where-the-wild-things-are"],["(500) Days of Summer",2009,"500-days-of-summer"],["Surrogates",2009,"surrogates"],["The Road",2009,"the-road"],["Precious",2009,"precious-2009"],["We Live in Public",2009,"we-live-in-public"],["Herb & Dorothy",2008,"herb-dorothy"],["Harry Potter and the Goblet of Fire",2005,"harry-potter-and-the-goblet-of-fire"],["Harry Potter and the Order of the Phoenix",2007,"harry-potter-and-the-order-of-the-phoenix"],["Hollywoodland",2006,"hollywoodland"],["Ratatouille",2007,"ratatouille"],["Friday Night Lights",2004,"friday-night-lights"],["Charlie and the Chocolate Factory",2005,"charlie-and-the-chocolate-factory"],["Snakes on a Plane",2006,"snakes-on-a-plane"],["Cars",2006,"cars"],["Letters from Iwo Jima",2006,"letters-from-iwo-jima"],["The Last King of Scotland",2006,"the-last-king-of-scotland"],["28 Weeks Later",2007,"28-weeks-later"],["The Island",2005,"the-island-2005"],["Ray",2004,"ray-2004"],["An Inconvenient Truth",2006,"an-inconvenient-truth"],["Flags of Our Fathers",2006,"flags-of-our-fathers"],["A Prairie Home Companion",2006,"a-prairie-home-companion"],["Domino",2005,"domino"],["Hustle & Flow",2005,"hustle-flow"],["Envy",2004,"envy"],["The Notebook",2004,"the-notebook"],["Red Eye",2005,"red-eye"],["MirrorMask",2005,"mirrormask"],["A Day Without a Mexican",2004,"a-day-without-a-mexican"],["The Pianist",2002,"the-pianist"],["Ice Age",2002,"ice-age"],["Human Nature",2001,"human-nature"],["The Last Samurai",2003,"the-last-samurai"],["The Butterfly Effect",2004,"the-butterfly-effect"],["The Station Agent",2003,"the-station-agent"],["The Perfect Storm",2000,"the-perfect-storm"],["Joint Security Area",2000,"joint-security-area"],["The Aviator",2004,"the-aviator"],["The Tailor of Panama",2001,"the-tailor-of-panama"],["Confessions of a Dangerous Mind",2002,"confessions-of-a-dangerous-mind"],["The Pledge",2001,"the-pledge"],["The Mexican",2001,"the-mexican"],["Ali",2001,"ali"],["Legally Blonde",2001,"legally-blonde"],["Bad Boys II",2003,"bad-boys-ii"],["11:14",2003,"11-14"],["Zoolander",2001,"zoolander"],["A Knight's Tale",2001,"a-knights-tale"],["Paycheck",2003,"paycheck"],["Bubba Ho-tep",2002,"bubba-ho-tep"],["Small Time Crooks",2000,"small-time-crooks"],["Quills",2000,"quills"],["Old School",2003,"old-school"],["Don't Say a Word",2001,"dont-say-a-word"],["All About My Mother",1999,"all-about-my-mother"],["In the Mood for Love",2000,"in-the-mood-for-love"],["The Thirteenth Floor",1999,"the-thirteenth-floor"],["Entrapment",1999,"entrapment"],["Man on the Moon",1999,"man-on-the-moon"],["Taxi",1998,"taxi-1998"],["Girl, Interrupted",1999,"girl-interrupted"],["10 Things I Hate About You",1999,"10-things-i-hate-about-you"],["Mimic",1997,"mimic"],["The Contender",2000,"the-contender"],["Cast Away",2000,"cast-away"],["Deep Blue Sea",1999,"deep-blue-sea"],["Grosse Pointe Blank",1997,"grosse-pointe-blank"],["You've Got Mail",1998,"youve-got-mail"],["True Crime",1999,"true-crime-1999"],["The Iron Giant",1999,"the-iron-giant"],["The Waterboy",1998,"the-waterboy"],["In & Out",1997,"in-out"],["The Wedding Singer",1998,"the-wedding-singer"],["Senseless",1998,"senseless"],["Boiler Room",2000,"boiler-room"],["Varsity Blues",1999,"varsity-blues"],["Kull the Conqueror",1997,"kull-the-conqueror"],["Mr. Death: The Rise and Fall of Fred A. Leuchter, Jr.",1999,"mr-death-the-rise-and-fall-of-fred-a-leuchter-jr"],["Strange Days",1995,"strange-days"],["Dead Man",1995,"dead-man"],["Con Air",1997,"con-air"],["Copycat",1995,"copycat"],["La Cérémonie",1995,"la-ceremonie"],["Hard Eight",1996,"hard-eight"],["Jumanji",1995,"jumanji"],["Disclosure",1994,"disclosure"],["Screamers",1995,"screamers-1995"],["Multiplicity",1996,"multiplicity"],["Bad Boys",1995,"bad-boys-1995"],["The Rock",1996,"the-rock"],["Johnny Mnemonic",1995,"johnny-mnemonic"],["Escape from L.A.",1996,"escape-from-la"],["When We Were Kings",1996,"when-we-were-kings"],["Freeway",1996,"freeway"],["Mighty Aphrodite",1995,"mighty-aphrodite"],["Dolores Claiborne",1995,"dolores-claiborne"],["Fierce Creatures",1997,"fierce-creatures"],["Powder",1995,"powder"],["Immortal Beloved",1994,"immortal-beloved"],["Torment",1994,"torment-1994"],["Oleanna",1994,"oleanna"],["Full Tilt Boogie",1998,"full-tilt-boogie"],["Night on Earth",1991,"night-on-earth"],["Cool as Ice",1991,"cool-as-ice"],["Thelma & Louise",1991,"thelma-louise"],["What's Eating Gilbert Grape",1993,"whats-eating-gilbert-grape"],["Hard Target",1993,"hard-target"],["Backdraft",1991,"backdraft"],["My Girl",1991,"my-girl"],["Other People's Money",1991,"other-peoples-money"],["Hudson Hawk",1991,"hudson-hawk"],["Scent of a Woman",1992,"scent-of-a-woman"],["Demolition Man",1993,"demolition-man"],["The Rocketeer",1991,"the-rocketeer"],["Encino Man",1992,"encino-man"],["Hocus Pocus",1993,"hocus-pocus"],["The Lover",1992,"the-lover"],["Damage",1992,"damage"],["Bullets Over Broadway",1994,"bullets-over-broadway"],["The Hard Way",1991,"the-hard-way-1991"],["Defending Your Life",1991,"defending-your-life"],["Billy Bathgate",1991,"billy-bathgate"],["Captain Ron",1992,"captain-ron"],["School Ties",1992,"school-ties"],["Matinee",1993,"matinee"],["Son of the Pink Panther",1993,"son-of-the-pink-panther"],["Drugstore Cowboy",1989,"drugstore-cowboy"],["Dangerous Liaisons",1988,"dangerous-liaisons"],["Say Anything...",1989,"say-anything"],["Joe Versus the Volcano",1990,"joe-versus-the-volcano"],["Working Girl",1988,"working-girl"],["Women on the Verge of a Nervous Breakdown",1988,"women-on-the-verge-of-a-nervous-breakdown"],["Midnight Run",1988,"midnight-run"],["Colors",1988,"colors"],["The Freshman",1990,"the-freshman-1990"],["The Killer",1989,"the-killer"],["The Fabulous Baker Boys",1989,"the-fabulous-baker-boys"],["Crimes and Misdemeanors",1989,"crimes-and-misdemeanors"],["The Exorcist III",1990,"the-exorcist-iii"],["Skin Deep",1989,"skin-deep"],["Dreams",1990,"dreams"],["House Party",1990,"house-party"],["I'm Gonna Git You Sucka",1988,"im-gonna-git-you-sucka"],["Bright Lights, Big City",1988,"bright-lights-big-city"],["Loverboy",1989,"loverboy"],["The Handmaid's Tale",1990,"the-handmaids-tale"],["Postcards from the Edge",1990,"postcards-from-the-edge"],["Bird",1988,"bird"],["The Two Jakes",1990,"the-two-jakes"],["A Chorus Line",1985,"a-chorus-line"],["Pale Rider",1985,"pale-rider"],["Caligula",1979,"caligula"],["Legal Eagles",1986,"legal-eagles"],["Overboard",1987,"overboard"],["The Accused",1988,"the-accused-1988"],["The Black Cauldron",1985,"the-black-cauldron"],["Mask",1985,"mask"],["The Warriors",1979,"the-warriors"],["St. Elmo's Fire",1985,"st-elmos-fire"],["Watership Down",1978,"watership-down"],["The Color of Money",1986,"the-color-of-money"],["Silkwood",1983,"silkwood"],["Less Than Zero",1987,"less-than-zero"],["Real Genius",1985,"real-genius"],["Sid and Nancy",1986,"sid-and-nancy"],["Threads",1984,"threads"],["The Mutilator",1984,"the-mutilator"],["Tender Mercies",1983,"tender-mercies"],["Vengeance Is Mine",1979,"vengeance-is-mine"],["Who Is Killing the Great Chefs of Europe?",1978,"who-is-killing-the-great-chefs-of-europe"],["Dear Heart",1964,"dear-heart"],["Once Upon a Time in the West",1968,"once-upon-a-time-in-the-west"],["Fail Safe",1964,"fail-safe"],["Belle de Jour",1967,"belle-de-jour"],["A Man for All Seasons",1966,"a-man-for-all-seasons"],["Tom Jones",1963,"tom-jones"],["Romeo and Juliet",1968,"romeo-and-juliet-1968"],["Alphaville",1965,"alphaville"],["The Flight of the Phoenix",1965,"the-flight-of-the-phoenix"],["The Italian Job",1969,"the-italian-job"],["The Rescuers",1977,"the-rescuers"],["Take the Money and Run",1969,"take-the-money-and-run"],["Cat Ballou",1965,"cat-ballou"],["Alfie",1966,"alfie"],["New Tale of Zatoichi",1963,"new-tale-of-zatoichi"],["In Cold Blood",1967,"in-cold-blood"],["The Lion in Winter",1968,"the-lion-in-winter"],["The Eiger Sanction",1975,"the-eiger-sanction"],["The Candidate",1972,"the-candidate"],["The Professionals",1966,"the-professionals"],["Bob & Carol & Ted & Alice",1969,"bob-carol-ted-alice"],["Coming Home",1978,"coming-home"],["The Detective",1968,"the-detective"],["East of Eden",1955,"east-of-eden"],["Cat on a Hot Tin Roof",1958,"cat-on-a-hot-tin-roof"],["Judgment at Nuremberg",1961,"judgment-at-nuremberg"],["Giant",1956,"giant"],["Porgy and Bess",1959,"porgy-and-bess"],["The Trial",1962,"the-trial"],["The Ladykillers",1955,"the-ladykillers"],["We're No Angels",1955,"were-no-angels"],["An Affair to Remember",1957,"an-affair-to-remember"],["Operation Petticoat",1959,"operation-petticoat"],["Mutiny on the Bounty",1962,"mutiny-on-the-bounty-1962"],["The Misfits",1961,"the-misfits"],["Journey to the Center of the Earth",1959,"journey-to-the-center-of-the-earth"],["Through a Glass Darkly",1961,"through-a-glass-darkly"],["Sanjuro",1962,"sanjuro"],["That Touch of Mink",1962,"that-touch-of-mink"],["3:10 to Yuma",1957,"310-to-yuma"],["The King and I",1956,"the-king-and-i"],["El Cid",1961,"el-cid"],["BUtterfield 8",1960,"butterfield-8"],["I'll Cry Tomorrow",1955,"ill-cry-tomorrow"],["Sayonara",1957,"sayonara"],["A Kiss Before Dying",1956,"a-kiss-before-dying"],["Stalag 17",1953,"stalag-17"],["The Lady from Shanghai",1947,"the-lady-from-shanghai"],["Gilda",1946,"gilda"],["Under Capricorn",1949,"under-capricorn"],["The Caine Mutiny",1954,"the-caine-mutiny"],["Quo Vadis",1951,"quo-vadis"],["Song of the South",1946,"song-of-the-south"],["The Big Heat",1953,"the-big-heat"],["The Killers",1946,"the-killers"],["Twelve O'Clock High",1949,"twelve-oclock-high"],["The Asphalt Jungle",1950,"the-asphalt-jungle"],["Kon-Tiki",1950,"kon-tiki-1950"],["The Stranger",1946,"the-stranger"],["The Fountainhead",1949,"the-fountainhead"],["The Lost Weekend",1945,"the-lost-weekend"],["The Wild One",1953,"the-wild-one"],["Samurai I: Musashi Miyamoto",1954,"samurai-i-musashi-miyamoto"],["Mr. Blandings Builds His Dream House",1948,"mr-blandings-builds-his-dream-house"],["The Barefoot Contessa",1954,"the-barefoot-contessa"],["A Connecticut Yankee in King Arthur's Court",1949,"a-connecticut-yankee-in-king-arthurs-court"],["Fort Apache",1948,"fort-apache"],["Life with Father",1947,"life-with-father"],["The Egg and I",1947,"the-egg-and-i"],["Carmen Jones",1954,"carmen-jones"],["The Grapes of Wrath",1940,"the-grapes-of-wrath"],["Grand Illusion",1937,"grand-illusion"],["The Bank Dick",1940,"the-bank-dick"],["The Great Dictator",1940,"the-great-dictator"],["The Magnificent Ambersons",1942,"the-magnificent-ambersons"],["Murder, My Sweet",1944,"murder-my-sweet"],["Laura",1944,"laura"],["Jezebel",1938,"jezebel"],["Young and Innocent",1937,"young-and-innocent"],["The Lady Eve",1941,"the-lady-eve"],["The Adventures of Robin Hood",1938,"the-adventures-of-robin-hood"],["Lifeboat",1944,"lifeboat"],["The Wolf Man",1941,"the-wolf-man-1941"],["Angels with Dirty Faces",1938,"angels-with-dirty-faces"],["Road to Singapore",1940,"road-to-singapore"],["Sullivan's Travels",1941,"sullivans-travels"],["Sergeant York",1941,"sergeant-york"],["The Glass Key",1942,"the-glass-key-1942"],["Anchors Aweigh",1945,"anchors-aweigh"],["The Women",1939,"the-women"],["Foreign Correspondent",1940,"foreign-correspondent"],["The Hound of the Baskervilles",1939,"the-hound-of-the-baskervilles"],["Jamaica Inn",1939,"jamaica-inn"],["You Can't Take It with You",1938,"you-cant-take-it-with-you"],["Destry Rides Again",1939,"destry-rides-again"],["The Blue Angel",1930,"the-blue-angel"],["Bride of Frankenstein",1935,"bride-of-frankenstein"],["Blackmail",1929,"blackmail"],["The Passion of Joan of Arc",1928,"the-passion-of-joan-of-arc"],["Secret Agent",1936,"secret-agent"],["Intolerance: Love's Struggle Throughout the Ages",1916,"intolerance-loves-struggle-throughout-the-ages"],["42nd Street",1933,"42nd-street"],["Duck Soup",1933,"duck-soup-1933"],["Faust",1926,"faust-1926"],["The Invisible Man",1933,"the-invisible-man"],["My Man Godfrey",1936,"my-man-godfrey"],["Animal Crackers",1930,"animal-crackers"],["The Public Enemy",1931,"the-public-enemy"],["Swing Time",1936,"swing-time"],["Double Wedding",1937,"double-wedding"],["Hell's Angels",1930,"hells-angels"],["The Black Cat",1934,"the-black-cat"],["Mr. Deeds Goes to Town",1936,"mr-deeds-goes-to-town"],["Tarzan the Ape Man",1932,"tarzan-the-ape-man"],["White Zombie",1932,"white-zombie"],["Murders in the Rue Morgue",1932,"murders-in-the-rue-morgue"],["I Am a Fugitive from a Chain Gang",1932,"i-am-a-fugitive-from-a-chain-gang"],["The Count of Monte Cristo",1934,"the-count-of-monte-cristo"],["Metropolis",1927,"metropolis"],["Dirty Mary Crazy Larry",1974,"dirty-mary-crazy-larry"],["Scarecrow",1973,"scarecrow"],["Lifeguard",1976,"lifeguard"],["Skyjacked",1972,"skyjacked"],["The White Ribbon",2009,"the-white-ribbon"],["Funny Games",1997,"funny-games"],["Barking Dogs Never Bite",2000,"barking-dogs-never-bite"],["The U Part 2",2014,"the-u-part-2"],["Cocaine Cowboys: Reloaded",2014,"cocaine-cowboys-reloaded"]]; // snapshot of letterboxd.com/digitaldork/watchlist, newest first
+const LB='https://letterboxd.com';
+const slugUri=s=>/:/.test(s)?'':`${LB}/film/${s}/`;
+const fromRows=rows=>rows.map(([name,year,slug],i)=>({name,year,uri:slugUri(slug)||'n:'+name+'|'+year,added:'',ord:rows.length-1-i}));
+let films=store.get('films',null)||fromRows(BUILTIN);
+let cache=store.get('cache',{});          // uri -> {t:{...}, p:{...}, ts, err}
+let cfg={key:'',region:'US',user:'digitaldork',...store.get('cfg',{})};
+let lastSync=store.get('lastSync',0);
+let st=store.get('ui',{sel:[],avail:'mine',genre:'',sort:'added-d'});
+let busy=false;
+
+/* ---------- CSV / ZIP ---------- */
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  text=text.replace(/^﻿/,'');
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+function rowsToFilms(rows){
+  const h=rows[0].map(x=>x.trim().toLowerCase());
+  const iN=h.indexOf('name'),iY=h.indexOf('year'),iU=h.indexOf('letterboxd uri'),iD=h.indexOf('date');
+  if(iN<0)throw new Error('That file has no “Name” column. Use watchlist.csv from your Letterboxd export.');
+  return rows.slice(1).map((r,k)=>({name:r[iN].trim(),year:parseInt(r[iY])||null,uri:(iU>=0&&r[iU])?r[iU].trim():'n:'+r[iN]+'|'+r[iY],added:(iD>=0&&r[iD])||'',ord:k})).filter(f=>f.name);
+}
+async function unzipEntry(buf,want){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65600);i--)if(dv.getUint32(i,true)==0x06054b50){e=i;break}
+  if(e<0)throw new Error('Not a valid zip file.');
+  let p=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true);const td=new TextDecoder();const names=[];
+  for(let k=0;k<n;k++){
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));names.push(name);
+    if(name.toLowerCase().split('/').pop()==want){
+      const ds=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true);const data=u8.subarray(ds,ds+csz);
+      if(meth==0)return td.decode(data);
+      if(meth==8){const s=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()}
+      throw new Error('Unsupported zip compression.');
+    }
+    p+=46+nl+xl+cl;
+  }
+  throw new Error('No watchlist.csv inside that zip.');
+}
+async function importFile(file){
+  let text;
+  if(/\.zip$/i.test(file.name)||file.type.includes('zip'))text=await unzipEntry(await file.arrayBuffer(),'watchlist.csv');
+  else text=await file.text();
+  const list=rowsToFilms(parseCSV(text));
+  if(!list.length)throw new Error('No films found in that file.');
+  films=list;store.set('films',films);
+  return list.length;
+}
+
+/* ---------- Letterboxd live sync (via r.jina.ai reader, which allows cross-site requests) ---------- */
+let lbBusy=false;
+async function lbPage(p){
+  const url=`https://r.jina.ai/${LB}/${encodeURIComponent(cfg.user)}/watchlist/${p>1?'page/'+p+'/':''}`;
+  for(let a=0;a<5;a++){
+    try{const r=await fetch(url,{headers:{'X-Return-Format':'html'}});
+      if(r.ok){const tx=await r.text();
+        const items=[...tx.matchAll(/data-item-name="([^"]+)"[^>]*?data-item-link="([^"]+)"/g)].map(m=>{
+          const nm=m[1].replace(/&amp;/g,'&').replace(/&#0?39;/g,"'").replace(/&quot;/g,'"'),y=nm.match(/^(.*) \((\d{4})\)$/);
+          const slug=m[2].replace(/^\/film\//,'').replace(/\/$/,'');return[y?y[1]:nm,y?+y[2]:null,slug]});
+        const last=Math.max(1,...[...tx.matchAll(/watchlist\/page\/(\d+)\//g)].map(x=>+x[1]));
+        if(!items.length&&p==1&&!/watchlist/i.test(tx))throw new Error('empty');
+        return{items,last}}
+      if(r.status==404)throw new Error('USER');
+    }catch(e){if(e.message=='USER')throw e}
+    await new Promise(z=>setTimeout(z,2500*(a+1)));
+  }
+  throw new Error('page '+p);
+}
+async function lbSync(manual){
+  if(lbBusy||!cfg.user)return;lbBusy=true;
+  const say=t=>{if(!busy)$('count').textContent=t};
+  say('Syncing with Letterboxd…');
+  try{
+    const first=await lbPage(1);const pages=[first.items];let next=2,done=1;
+    const worker=async()=>{while(next<=first.last){const p=next++;pages[p-1]=(await lbPage(p)).items;done++;say(`Syncing with Letterboxd… page ${done} of ${first.last}`)}};
+    await Promise.all([worker(),worker(),worker()]);
+    const rows=pages.flat();
+    if(!rows.length&&films.length>5)throw new Error('empty');
+    films=fromRows(rows);store.set('films',films);lastSync=Date.now();store.set('lastSync',lastSync);
+    lbBusy=false;render();sync(false);
+    if(manual)say(`Synced ${films.length} films from Letterboxd`);
+  }catch(e){
+    lbBusy=false;render();
+    if(manual)say(e.message=='USER'?'Letterboxd user not found':'Letterboxd sync failed. Your saved list is unchanged.');
+  }
+}
+
+/* ---------- TMDB ---------- */
+const API='https://api.themoviedb.org/3';
+async function tm(path,params={}){
+  const u=new URL(API+path);const h={accept:'application/json'};const k=cfg.key.trim();
+  if(k.startsWith('eyJ'))h.Authorization='Bearer '+k;else u.searchParams.set('api_key',k);
+  for(const[a,b]of Object.entries(params))if(b!=null&&b!=='')u.searchParams.set(a,b);
+  for(let t=0;t<4;t++){
+    const r=await fetch(u,{headers:h});
+    if(r.status==429){await new Promise(z=>setTimeout(z,1200*(t+1)));continue}
+    if(r.status==401)throw new Error('KEY');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }
+  throw new Error('Rate limited');
+}
+function pickResult(res,y){
+  if(!res.length)return null;
+  const yr=r=>parseInt((r.release_date||'').slice(0,4));
+  return res.find(r=>yr(r)==y)||res.find(r=>Math.abs(yr(r)-y)<=1)||res[0];
+}
+function svcOf(name){const n=name.toLowerCase();if(/channel/.test(n))return null;const s=SERVICES.find(s=>s.re.test(n));return s?s.id:null}
+function summarize(wp,link){
+  const mine=new Set(),other=new Set(),free=new Set(),rent=new Set();
+  for(const c of['flatrate','free','ads'])for(const p of(wp?.[c]||[])){const id=svcOf(p.provider_name);
+    if(id)mine.add(id);else if(c=='flatrate')other.add(p.provider_name);else free.add(p.provider_name)}
+  for(const c of['rent','buy'])for(const p of(wp?.[c]||[]))rent.add(p.provider_name);
+  return{mine:SERVICES.map(s=>s.id).filter(i=>mine.has(i)),other:[...other],free:[...free],rent:[...rent].slice(0,6),link:link||''};
+}
+async function lookup(f){
+  const c=cache[f.uri]||{};let id=c.t?.id;
+  if(!id){
+    let s=await tm('/search/movie',{query:f.name,primary_release_year:f.year,include_adult:'false'});
+    if(!s.results.length&&f.year)s=await tm('/search/movie',{query:f.name,include_adult:'false'});
+    const r=pickResult(s.results,f.year);
+    if(!r){cache[f.uri]={err:'Not found on TMDB',ts:Date.now()};return}
+    id=r.id;
+  }
+  const d=await tm('/movie/'+id,{append_to_response:'watch/providers,credits'});
+  const reg=d['watch/providers']?.results?.[cfg.region];
+  cache[f.uri]={ts:Date.now(),reg:cfg.region,
+    t:{id,title:d.title,year:parseInt((d.release_date||'').slice(0,4))||f.year,poster:d.poster_path,runtime:d.runtime||0,
+       genres:(d.genres||[]).map(g=>g.name),overview:d.overview||'',vote:d.vote_average||0,
+       dir:(d.credits?.crew||[]).filter(x=>x.job=='Director').map(x=>x.name).slice(0,3)},
+    p:summarize(reg,reg?.link)};
+}
+async function sync(force){
+  if(busy)return;
+  if(!cfg.key){if(force)openSettings('Add your TMDB key to look up where each film streams.');return}
+  const WEEK=6*864e5;
+  const todo=films.filter(f=>{const c=cache[f.uri];return force||!c||(!c.t&&!c.err)||c.reg!=cfg.region||Date.now()-c.ts>WEEK});
+  if(!todo.length){render();return}
+  busy=true;$('progw').hidden=false;let done=0,keyErr=false;
+  const bump=()=>{$('progb').style.width=(100*done/todo.length)+'%';$('count').textContent=`Checking streaming… ${done} of ${todo.length}`};bump();
+  const q=[...todo];
+  const worker=async()=>{while(q.length&&!keyErr){const f=q.shift();
+    try{await lookup(f)}catch(e){if(e.message=='KEY'){keyErr=true;break}cache[f.uri]={...(cache[f.uri]||{}),err:e.message,ts:0}}
+    done++;bump();if(done%15==0){store.set('cache',cache);render(true)}}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  busy=false;$('progw').hidden=true;
+  if(!store.set('cache',cache))console.warn('cache too large to save');
+  if(keyErr)openSettings('TMDB rejected that key. Check it and try again.');
+  render();
+}
+
+/* ---------- UI ---------- */
+function rail(){
+  $('rail').innerHTML=SERVICES.map(s=>`<button class="chip" data-s="${s.id}" aria-pressed="${st.sel.includes(s.id)}"><i style="background:${s.bg};box-shadow:0 0 0 1px #fff3"></i>${esc(s.name)}</button>`).join('');
+}
+function genres(){
+  const set=new Set();for(const f of films)for(const g of cache[f.uri]?.t?.genres||[])set.add(g);
+  const cur=st.genre;$('genre').innerHTML='<option value="">Any genre</option>'+[...set].sort().map(g=>`<option${g==cur?' selected':''}>${esc(g)}</option>`).join('');
+}
+function view(){
+  const q=$('q').value.trim().toLowerCase();
+  let L=films.map(f=>({f,c:cache[f.uri]||{}}));
+  L=L.filter(({f,c})=>{
+    const p=c.p,mine=p?.mine||[];
+    if(q){const hay=[f.name,c.t?.title,(c.t?.dir||[]).join(' '),(c.t?.genres||[]).join(' '),f.year].join(' ').toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
+    if(st.genre&&!(c.t?.genres||[]).includes(st.genre))return false;
+    if(st.sel.length&&!st.sel.some(s=>mine.includes(s)))return false;
+    if(!p)return st.avail=='all'||(!cfg.key&&!st.sel.length);
+    if(st.avail=='mine'&&!mine.length)return false;
+    if(st.avail=='free'&&!p.free.length)return false;
+    if(st.avail=='rent'&&(mine.length||p.free.length||!p.rent.length))return false;
+    if(st.avail=='none'&&mine.length)return false;
+    return true});
+  const T=x=>(x.c.t?.title||x.f.name).replace(/^(the|a|an)\s+/i,'').toLowerCase();
+  const Y=x=>x.c.t?.year||x.f.year||0,R=x=>x.c.t?.runtime||9999;
+  const S={'added-d':(a,b)=>b.f.ord-a.f.ord,'added-a':(a,b)=>a.f.ord-b.f.ord,title:(a,b)=>T(a).localeCompare(T(b)),
+    'year-d':(a,b)=>Y(b)-Y(a),'year-a':(a,b)=>Y(a)-Y(b),'len-a':(a,b)=>R(a)-R(b),'len-d':(a,b)=>(b.c.t?.runtime||0)-(a.c.t?.runtime||0),vote:(a,b)=>(b.c.t?.vote||0)-(a.c.t?.vote||0)};
+  return L.sort(S[st.sort]||S['added-d']);
+}
+const tag=id=>{const s=SV[id];return`<span class="tag" style="background:${s.bg};color:${s.fg}">${esc(s.name)}</span>`};
+function poster(c,f,big){
+  const p=c.t?.poster;
+  return`<div class="post">${p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/${big?'w500':'w342'}${esc(p)}">`:`<div class="ph">${esc(f.name)}</div>`}${big?'':`<div class="tags">${(c.p?.mine||[]).map(tag).join('')}</div>`}</div>`;
+}
+function render(soft){
+  if(!soft)genres();
+  $('refresh').hidden=!films.length||!cfg.key||busy;
+  if(!films.length){$('count').textContent='';$('main').innerHTML=onboard();return}
+  const L=view();
+  const banner=cfg.key?'':`<div class="empty" style="margin:0 0 16px"><h2>One step left</h2><p class="sub" style="margin:0 0 12px">Paste a free TMDB API key (from <a href="https://www.themoviedb.org/settings/api">themoviedb.org/settings/api</a>) to see posters and where each film streams.</p><button class="btn" id="g2">Add key</button></div>`;
+  if(!busy&&!lbBusy){const n=films.filter(f=>cache[f.uri]?.p?.mine?.length).length;
+    $('count').textContent=`${L.length} shown · ${n} of ${films.length} on your services`}
+  $('main').innerHTML=banner+(L.length?`<div class="grid">${L.map(({f,c})=>`<button class="film" data-u="${esc(f.uri)}">${poster(c,f)}<span class="ft">${esc(c.t?.title||f.name)}</span><span class="fy">${esc(c.t?.year||f.year||'')}${c.t?.runtime?' · '+fmtLen(c.t.runtime):''}</span></button>`).join('')}</div>`
+    :`<div class="empty"><h2>Nothing matches</h2><p class="sub">Try clearing the search or switching the first menu to “All films”.</p><button class="btn sec" id="clr">Clear filters</button></div>`);
+}
+const fmtLen=m=>m>=60?`${Math.floor(m/60)}h ${m%60}m`:m+'m';
+function onboard(){
+  return`<div class="empty"><h2>Bring in your watchlist</h2>
+  <ol>
+   <li>On letterboxd.com go to <b>Settings → Data → Export your data</b>. Save the zip to Files.</li>
+   <li>Get a free TMDB API key at <a href="https://www.themoviedb.org/settings/api">themoviedb.org/settings/api</a> and paste it in Settings.</li>
+   <li>Import the zip (or just watchlist.csv) below.</li>
+  </ol>
+  <div class="links"><button class="btn" id="imp">Import export file</button><button class="btn sec" id="g2">Settings</button></div></div>`;
+}
+function openSheet(html){$('sheetc').innerHTML=html;$('scrim').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0}
+function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on')}
+function openFilm(uri){
+  const f=films.find(x=>x.uri==uri);if(!f)return;const c=cache[uri]||{},t=c.t||{},p=c.p;
+  const lb=/^https?:/.test(f.uri)?f.uri:'';
+  openSheet(`<div class="dh">${poster(c,f,true)}<div><h2>${esc(t.title||f.name)}</h2>
+   <div class="sub">${esc([t.year||f.year,t.runtime?fmtLen(t.runtime):'',(t.genres||[]).slice(0,3).join(', ')].filter(Boolean).join(' · '))}</div>
+   ${t.dir?.length?`<div class="sub">Directed by ${esc(t.dir.join(', '))}</div>`:''}
+   ${t.vote?`<div class="sub">TMDB ${t.vote.toFixed(1)}/10</div>`:''}</div></div>
+   ${c.err&&!p?`<p class="msg">Couldn’t look this one up (${esc(c.err)}).</p>`:''}
+   ${p?`<div class="sec-h">On your services</div>${p.mine.length?`<div class="svc">${p.mine.map(id=>`<span style="background:${SV[id].bg};color:${SV[id].fg}">${esc(SV[id].name)}</span>`).join('')}</div>`:'<div class="sub">Not streaming on any of your services right now.</div>'}
+   ${p.free.length?`<div class="sec-h">Free with ads</div><div class="svc plain">${p.free.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:''}
+   ${p.other.length?`<div class="sec-h">Other subscriptions</div><div class="svc plain">${p.other.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:''}
+   ${p.rent.length?`<div class="sec-h">Rent or buy</div><div class="svc plain">${p.rent.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:''}`:(cfg.key?'<p class="sub">Availability not checked yet.</p>':'')}
+   ${t.overview?`<p class="over">${esc(t.overview)}</p>`:''}
+   <div class="links">${p?.link?`<a class="btn" href="${esc(p.link)}">Watch options ↗</a>`:''}${lb?`<a class="btn sec" href="${esc(lb)}">Letterboxd ↗</a>`:''}</div>`);
+}
+function openSettings(msg){
+  openSheet(`<h2 style="margin:0">Settings</h2>
+   <label class="f" for="k">TMDB API key or read access token</label>
+   <input class="inp" id="k" value="${esc(cfg.key)}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste key">
+   <div class="note">Free from <a href="https://www.themoviedb.org/settings/api">themoviedb.org/settings/api</a>. Stored only on this phone.</div>
+   <label class="f" for="rg">Streaming region</label>
+   <select class="inp" id="rg">${['US','CA','GB','AU','IE','NZ','DE','FR'].map(r=>`<option${r==cfg.region?' selected':''}>${r}</option>`).join('')}</select>
+   <label class="f" for="un">Letterboxd username</label>
+   <input class="inp" id="un" value="${esc(cfg.user)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+   <div class="note">Your watchlist syncs automatically when you open the app (at most every few hours). Last synced: ${lastSync?new Date(lastSync).toLocaleString():'not yet; using the built-in copy'}.</div>
+   <div class="links"><button class="btn" id="save">Save &amp; check streaming</button></div>
+   <div class="msg" id="smsg">${esc(msg||'')}</div>
+   <label class="f">Watchlist</label>
+   <div class="sub">${films.length?`${films.length} films imported. Importing a Letterboxd export file is a backup option if syncing ever fails.`:'No watchlist imported yet.'}</div>
+   <div class="links"><button class="btn sec" id="lbs">Sync watchlist now</button><button class="btn sec" id="imp">Import export file</button>${films.length?'<button class="btn sec" id="rf">Recheck everything</button>':''}</div>
+   <div class="attr">Streaming data by JustWatch via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</div>`);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.s){const s=b.dataset.s;st.sel=st.sel.includes(s)?st.sel.filter(x=>x!=s):[...st.sel,s];b.setAttribute('aria-pressed',st.sel.includes(s));store.set('ui',st);render(true);return}
+  if(b.dataset.u){openFilm(b.dataset.u);return}
+  switch(b.id){
+    case'gear':case'g2':openSettings();break;
+    case'imp':$('file').click();break;
+    case'clr':$('q').value='';st={...st,sel:[],avail:'all',genre:''};$('avail').value='all';store.set('ui',st);rail();render();break;
+    case'refresh':sync(true);break;
+    case'rf':closeSheet();sync(true);break;
+    case'pick':{const L=view();if(L.length)openFilm(L[Math.floor(Math.random()*L.length)].f.uri);break}
+    case'lbs':closeSheet();lbSync(true);break;
+    case'save':{const k=$('k').value.trim(),rg=$('rg').value,un=$('un').value.trim().replace(/^@/,'');$('smsg').textContent='Checking key…';
+      const old=cfg;cfg={key:k,region:rg,user:un};if(un!=old.user){store.set('cfg',cfg);lbSync(true)}
+      try{await tm('/configuration');store.set('cfg',cfg);closeSheet();render();if(films.length)sync(false)}
+      catch(err){cfg=old;$('smsg').textContent=err.message=='KEY'?'TMDB didn’t accept that key.':'Couldn’t reach TMDB. Check your connection.'}
+      break}
+  }
+});
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const n=await importFile(f);closeSheet();st.avail=cfg.key?st.avail:'all';$('avail').value=st.avail;render();$('count').textContent=`Imported ${n} films`;sync(false)}
+  catch(err){openSettings(err.message)}
+});
+$('scrim').addEventListener('click',closeSheet);
+let y0=null;$('sheet').addEventListener('touchstart',e=>{y0=$('sheet').scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+$('sheet').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)closeSheet();y0=null});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
+$('q').addEventListener('input',()=>render(true));
+for(const id of['avail','genre','sort'])$(id).addEventListener('change',e=>{st[id]=e.target.value;store.set('ui',st);render(true)});
+$('avail').value=st.avail;$('sort').value=st.sort;
+rail();render();
+if(films.length&&cfg.key)sync(false);
+if(Date.now()-lastSync>4*36e5)lbSync(false);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>4*36e5)lbSync(false)});
+}
+</script>
+</body>
+</html>
